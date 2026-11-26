@@ -3,3 +3,8 @@
 **/solution.o
 **/CMakeCache.txt
 **/CMakeFiles/
+**/compile_commands.json
+**/libprime.a
+**/Makefile
+**/primep
+**/cmake_install.cmake
