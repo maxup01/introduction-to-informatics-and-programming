@@ -1,5 +1,6 @@
 #include "include/prime.h"
 #include <stddef.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 bool is_prime(uint64_t n) {
@@ -33,7 +34,7 @@ uint64_t prime_number_count(uint64_t n) {
         return count;
 }
 
-uint64_t nth_prime(uint64_t n) {
+uint64_t prime(uint64_t n) {
         if (0 == n)
                 return 0;
         else if (1 == n)

@@ -10,7 +10,6 @@ int main(int argc, char **argv) {
         }
 
         char *op = argv[1];
-        size_t op_len = strlen(op);
 
         char *num_str = argv[2];
         int64_t num = atoi(num_str);
@@ -21,7 +20,7 @@ int main(int argc, char **argv) {
                 return 0;
         }
 
-        if (strncmp(op, "ip", op_len)) {
+        if (0 == strcmp(op, "ip")) {
                 bool result = is_prime((uint64_t)num);
 
                 if (result) {
@@ -29,14 +28,14 @@ int main(int argc, char **argv) {
                 } else {
                         printf("false");
                 }
-        } else if (strncmp(op, "pr", op_len)) {
+        } else if (0 == strcmp(op, "pn")) {
                 uint64_t prime_count = prime_number_count((uint64_t)num);
 
-                printf("%ull", prime_count);
-        } else if (strncmp(op, "pn", op_len)) {
-                uint64_t result = nth_prime((uint64_t)num);
+                printf("%llu", prime_count);
+        } else if (0 == strcmp(op, "pr")) {
+                uint64_t result = prime((uint64_t)num);
 
-                printf("%ull", result);
+                printf("%llu", result);
         } else {
                 printf("invalid operand");
         }
