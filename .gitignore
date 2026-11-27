@@ -8,3 +8,4 @@
 **/Makefile
 **/primep
 **/cmake_install.cmake
+**/__pycache__
