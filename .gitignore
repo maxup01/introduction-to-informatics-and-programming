@@ -9,3 +9,4 @@
 **/primep
 **/cmake_install.cmake
 **/__pycache__
+**/build
