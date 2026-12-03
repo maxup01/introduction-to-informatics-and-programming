@@ -9,4 +9,4 @@ add_library(totient STATIC ${CMAKE_CURRENT_SOURCE_DIR}/src/totient.c)
 target_include_directories(totient PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_executable(program ${CMAKE_CURRENT_SOURCE_DIR}/src/main.c)
-target_link_libraries(program PRIVATE totient)
+target_link_libraries(program totient)

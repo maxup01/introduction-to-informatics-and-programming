@@ -23,8 +23,7 @@ int main(int argc, char **argv) {
                         continue;
                 }
 
-                printf("totient(%llu) = %llu\n", value,
-                       totient((uint64_t)value));
+                printf("%llu\n", value, totient((uint64_t)value));
         }
 
         return 0;
