@@ -1,6 +1,7 @@
 #ifndef LIST_H
 #define LIST_H
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -14,5 +15,7 @@ typedef struct List {
 } List;
 
 uint64_t *get(const List *const list, size_t i);
+bool put(List *const list, size_t i, uint64_t value);
+bool insert(List *const list, size_t i, uint64_t value);
 
 #endif
