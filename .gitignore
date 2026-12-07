@@ -1,10 +1,10 @@
 **/solution
-**/solution.ali
-**/solution.o
+**/*.ali
+**/*.o
 **/CMakeCache.txt
 **/CMakeFiles/
 **/compile_commands.json
-**/libprime.a
+**/*.a
 **/Makefile
 **/primep
 **/cmake_install.cmake
