@@ -14,8 +14,9 @@ typedef struct List {
         struct Node *first;
 } List;
 
-uint64_t *get(const List *const list, size_t i);
-bool put(List *const list, size_t i, uint64_t value);
-bool insert(List *const list, size_t i, uint64_t value);
+uint64_t *get(const List *const list, const size_t i);
+bool put(List *const list, const size_t i, const uint64_t value);
+bool insert(List *const list, const size_t i, const uint64_t value);
+void delete (List *const list, const size_t i);
 
 #endif
