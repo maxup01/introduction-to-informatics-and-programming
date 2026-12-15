@@ -2,21 +2,25 @@
 #define LIST_H
 
 #include <stdbool.h>
-#include <stddef.h>
 #include <stdint.h>
 
-typedef struct Node {
-        struct Node *next;
-        uint64_t value;
-} Node;
+typedef struct node {
+        int64_t elem;
+        struct node *next;
+} node;
 
-typedef struct List {
-        struct Node *first;
-} List;
+typedef struct list_t {
+        node *first;
+        node *last;
+} list_t;
+typedef list_t *list;
 
-uint64_t *get(const List *const list, const size_t i);
-bool put(List *const list, const size_t i, const uint64_t value);
-bool insert(List *const list, const size_t i, const uint64_t value);
-void delete (List *const list, const size_t i);
+bool is_empty(list l);
+int64_t pop(list l);
+void push(list l, int64_t e);
+void append(list l, int64_t e);
+
+void print(list l);
+int length(list l);
 
 #endif

@@ -1,118 +1,68 @@
 #include "list.h"
+#include <inttypes.h>
+#include <stdio.h>
 #include <stdlib.h>
 
-uint64_t *get(const List *const list, const size_t i) {
-        size_t counter = 0;
+bool is_empty(list l) { return NULL == l->first; }
 
-        if (0 == i)
-                return NULL;
+int64_t pop(list l) {
+        node *first = l->first;
+        int64_t elem = first->elem;
 
-        const Node *node = list->first;
+        l->first = first->next;
 
-        while (counter < i && NULL != node) {
-                node = node->next;
-                counter += 1;
-        }
+        if (NULL == l->first)
+                l->last = NULL;
 
-        if (NULL == node)
-                return NULL;
+        free(first);
 
-        uint64_t *value = malloc(sizeof(uint64_t));
-
-        return NULL;
+        return elem;
 }
 
-bool put(List *const list, const size_t i, const uint64_t value) {
-        size_t counter = 0;
+void push(list l, int64_t e) {
+        node *new_node = malloc(sizeof(node));
 
-        if (0 == i)
-                return false;
+        new_node->elem = e;
+        new_node->next = l->first;
+        l->first = new_node;
 
-        Node *node = list->first;
-
-        while (counter < i && NULL != node) {
-                node = node->next;
-                counter += 1;
-        }
-
-        if (NULL != node) {
-                node->value = value;
-                return true;
-        }
-
-        return false;
+        if (NULL == l->last)
+                l->last = new_node;
 }
 
-bool insert(List *const list, const size_t i, const uint64_t value) {
-        size_t counter = 0;
+void append(list l, int64_t e) {
+        node *new_node = malloc(sizeof(node));
 
-        Node *new_node = malloc(sizeof(Node));
+        new_node->elem = e;
         new_node->next = NULL;
-        new_node->value = value;
 
-        if (0 == i) {
-                free(new_node);
+        if (NULL == l->last)
+                l->first = new_node;
+        else
+                l->last->next = new_node;
 
-                return false;
-        }
-
-        Node *node = list->first;
-
-        if (1 == i) {
-                new_node->next = node;
-                list->first = new_node;
-
-                return true;
-        }
-
-        while (counter < (i - 1) && NULL != node) {
-                node = node->next;
-                counter += 1;
-        }
-
-        if (NULL != node) {
-                new_node->next = node->next;
-                node->next = new_node;
-                return true;
-        }
-
-        free(new_node);
-
-        return false;
+        l->last = new_node;
 }
 
-void delete(List *const list, const size_t i) {
-        size_t counter = 0;
+void print(list l) {
+        printf("[");
 
-        if (0 == i) {
-                return;
+        for (node *current = l->first; NULL != current;
+             current = current->next) {
+                printf("%" PRId64, current->elem);
+
+                if (NULL != current->next)
+                        printf(", ");
         }
 
-        Node *node = list->first;
+        printf("]\n");
+}
 
-        if (1 == i) {
-                list->first = node->next;
+int length(list l) {
+        int counter = 0;
 
-                if (NULL != node) {
-                        free(node);
-                }
-
-                return;
-        }
-
-        while (counter < (i - 1) && NULL != node) {
-                node = node->next;
+        for (node *current = l->first; NULL != current; current = current->next)
                 counter += 1;
-        }
 
-        if (NULL != node) {
-                Node *to_delete = node->next;
-                node->next = to_delete->next;
-
-                free(to_delete);
-
-                return;
-        }
-
-        return;
+        return counter;
 }
